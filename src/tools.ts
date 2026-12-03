@@ -61,7 +61,7 @@ export type CostResult =
   | { ok: true; value: Record<string, unknown> }
   | { ok: false; error: string };
 
-const usd = (n: number) => Math.round(n * 1e6) / 1e6;
+const usd = (n: number) => Math.round(n * 1e8) / 1e8;
 
 export function estimateCost(
   models: CatalogModel[],
