@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.enyalabs/aniron-mcp",
+  "title": "Aniron",
+  "description": "Read-only MCP server for the Aniron AI gateway: list models, estimate cost, check balance.",
+  "version": "0.1.1",
+  "websiteUrl": "https://aniron.ai/docs/mcp",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@aniron/mcp",
+      "version": "0.1.1",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "ANIRON_API_KEY",
+          "description": "Aniron API key, needed for get_balance",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [{ "type": "streamable-http", "url": "https://mcp.aniron.ai/mcp" }]
+}

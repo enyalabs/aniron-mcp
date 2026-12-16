@@ -1,6 +1,7 @@
 {
   "name": "@aniron/mcp",
-  "version": "0.1.0",
+  "mcpName": "io.github.enyalabs/aniron-mcp",
+  "version": "0.1.1",
   "description": "Read-only MCP server for the Aniron API: list models, estimate cost.",
   "license": "MIT",
   "homepage": "https://aniron.ai/docs/mcp",
