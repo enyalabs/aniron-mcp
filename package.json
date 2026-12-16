@@ -2,12 +2,22 @@
   "name": "@aniron/mcp",
   "version": "0.1.0",
   "description": "Read-only MCP server for the Aniron API: list models, estimate cost.",
+  "license": "MIT",
+  "homepage": "https://aniron.ai/docs/mcp",
+  "keywords": [
+    "aniron",
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "ai-gateway"
+  ],
   "type": "module",
   "bin": {
     "aniron-mcp": "./dist/stdio.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "engines": {
     "node": ">=22"
@@ -27,7 +37,8 @@
     "start:stdio": "node dist/stdio.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "prepublishOnly": "pnpm build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -38,5 +49,8 @@
     "tsx": "^4.19.2",
     "typescript": "^6.0.3",
     "vitest": "5.1.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
