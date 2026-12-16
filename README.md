@@ -26,10 +26,10 @@ claude mcp add --transport http aniron https://mcp.aniron.ai/mcp
 
 ## Tools
 
-| Tool | Key needed | What it does |
-| --- | --- | --- |
-| `list_models` | no | Models with context length, USD per 1M tokens, capabilities |
-| `estimate_cost` | no | USD estimate from a model id and token counts |
-| `get_balance` | yes | Remaining credit for your own key |
+| Tool            | Key needed | What it does                                                |
+| --------------- | ---------- | ----------------------------------------------------------- |
+| `list_models`   | no         | Models with context length, USD per 1M tokens, capabilities |
+| `estimate_cost` | no         | USD estimate from a model id and token counts               |
+| `get_balance`   | yes        | Remaining credit for your own key                           |
 
 All tools are read-only. Docs: https://aniron.ai/docs/mcp. License: MIT.
