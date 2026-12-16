@@ -20,6 +20,8 @@
     "smoke:local": "MCP_ENV=local bash scripts/smoke.sh",
     "smoke:staging": "MCP_ENV=staging bash scripts/smoke.sh",
     "smoke:production": "MCP_ENV=production bash scripts/smoke.sh",
+    "smoke:remote:staging": "MCP_URL=https://mcp.staging.aniron.ai/mcp bash scripts/smoke.sh",
+    "smoke:remote:production": "MCP_URL=https://mcp.aniron.ai/mcp bash scripts/smoke.sh",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/http.js",
     "start:stdio": "node dist/stdio.js",
