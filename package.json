@@ -14,6 +14,12 @@
   },
   "scripts": {
     "dev": "tsx watch src/http.ts",
+    "dev:local": "ANIRON_API_BASE_URL=http://localhost:4100 tsx watch src/http.ts",
+    "dev:staging": "ANIRON_API_BASE_URL=https://api.staging.aniron.ai tsx watch src/http.ts",
+    "dev:production": "ANIRON_API_BASE_URL=https://api.aniron.ai tsx watch src/http.ts",
+    "smoke:local": "MCP_ENV=local bash scripts/smoke.sh",
+    "smoke:staging": "MCP_ENV=staging bash scripts/smoke.sh",
+    "smoke:production": "MCP_ENV=production bash scripts/smoke.sh",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/http.js",
     "start:stdio": "node dist/stdio.js",

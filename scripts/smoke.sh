@@ -3,6 +3,7 @@
 #   apps/mcp/scripts/smoke.sh
 # Env:
 #   ANIRON_API_BASE_URL  default http://localhost:4100
+#   MCP_ENV              local|staging|production: pick the API origin (pnpm smoke:local ...)
 #   MCP_PORT             default 4200
 #   ANIRON_API_KEY       optional; without it the get_balance check is SKIPPED (not passed)
 #   SMOKE_MINT_DEV_KEY=1 mint a throwaway key (new trial user per run) from a LOCAL API in AUTH_MODE=dev (x-dev-user
@@ -11,6 +12,15 @@
 set -u
 cd "$(dirname "$0")/.."
 
+# MCP_ENV=local|staging|production picks the API origin. Runtime config for deployed envs lives in
+# infra-enya (rhodes `mcp_environment`), not in committed env files; explicit env vars win.
+case "${MCP_ENV:-}" in
+  "") ;;
+  local) : "${ANIRON_API_BASE_URL:=http://localhost:4100}" ;;
+  staging) : "${ANIRON_API_BASE_URL:=https://api.staging.aniron.ai}" ;;
+  production) : "${ANIRON_API_BASE_URL:=https://api.aniron.ai}" ;;
+  *) echo "MCP_ENV must be local|staging|production"; exit 2 ;;
+esac
 API="${ANIRON_API_BASE_URL:-http://localhost:4100}"
 PORT="${MCP_PORT:-4200}"
 URL="http://localhost:$PORT/mcp"
@@ -22,7 +32,7 @@ pass() { echo "PASS  $1"; }
 fail() { echo "FAIL  $1"; FAILS=$((FAILS + 1)); }
 skip() { echo "SKIP  $1"; }
 
-if ! curl -fsS "$API/healthz" >/dev/null 2>&1; then
+if ! curl -fsS -m 10 "$API/healthz" >/dev/null 2>&1; then
   echo "API not reachable at $API (start it: pnpm --filter @rhodes/api dev)"; exit 2
 fi
 if curl -fsS "localhost:$PORT/healthz" >/dev/null 2>&1; then
