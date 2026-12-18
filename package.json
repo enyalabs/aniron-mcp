@@ -26,12 +26,9 @@
   "scripts": {
     "dev": "tsx watch src/http.ts",
     "dev:local": "ANIRON_API_BASE_URL=http://localhost:4100 tsx watch src/http.ts",
-    "dev:staging": "ANIRON_API_BASE_URL=https://api.staging.aniron.ai tsx watch src/http.ts",
     "dev:production": "ANIRON_API_BASE_URL=https://api.aniron.ai tsx watch src/http.ts",
     "smoke:local": "MCP_ENV=local bash scripts/smoke.sh",
-    "smoke:staging": "MCP_ENV=staging bash scripts/smoke.sh",
     "smoke:production": "MCP_ENV=production bash scripts/smoke.sh",
-    "smoke:remote:staging": "MCP_URL=https://mcp.staging.aniron.ai/mcp bash scripts/smoke.sh",
     "smoke:remote:production": "MCP_URL=https://mcp.aniron.ai/mcp bash scripts/smoke.sh",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/http.js",
@@ -39,7 +36,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest",
     "test:run": "vitest run",
-    "prepublishOnly": "pnpm build"
+    "prepublishOnly": "pnpm build",
+    "lint": "biome check .",
+    "format": "biome format --write ."
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -49,9 +48,15 @@
     "@types/node": "^26.6.5",
     "tsx": "^4.19.2",
     "typescript": "^6.0.3",
-    "vitest": "5.1.1"
+    "vitest": "5.1.1",
+    "@biomejs/biome": "2.6.8"
   },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enyalabs/aniron-mcp.git"
+  },
+  "packageManager": "pnpm@10.15.0"
 }

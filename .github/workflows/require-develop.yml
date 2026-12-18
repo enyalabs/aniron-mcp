@@ -1,0 +1,25 @@
+name: require-develop
+
+# Closes pull requests whose base branch is not `develop`. Uses pull_request_target so it can
+# comment/close on fork PRs; it never checks out or runs PR code.
+on:
+  pull_request_target:
+    types: [opened, reopened, edited]
+    branches-ignore: [develop]
+
+permissions: {}
+
+jobs:
+  close:
+    # Allow the maintainers' own develop -> main release PR.
+    if: ${{ !(github.event.pull_request.base.ref == 'main' && github.event.pull_request.head.ref == 'develop' && github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr close "$PR_URL" --comment "Pull requests must target the \`develop\` branch. Please reopen against \`develop\`. See CONTRIBUTING.md."

@@ -1,29 +1,27 @@
 #!/usr/bin/env bash
 # Local smoke test for the MCP server against an already-running Aniron API.
-#   apps/mcp/scripts/smoke.sh
+#   scripts/smoke.sh
 # Env:
 #   ANIRON_API_BASE_URL  default http://localhost:4100
-#   MCP_ENV              local|staging|production: pick the API origin (pnpm smoke:local ...)
+#   MCP_ENV              local|production: pick the API origin (pnpm smoke:local ...)
 #   MCP_PORT             default 4200
 #   ANIRON_API_KEY       optional; without it the get_balance check is SKIPPED (not passed)
 #   SMOKE_MINT_DEV_KEY=1 mint a throwaway key (new trial user per run) from a LOCAL API in AUTH_MODE=dev (x-dev-user
 #                        header; refused by any real deployment) when ANIRON_API_KEY is unset
 #   MCP_URL              REMOTE MODE: test an already-deployed server instead of starting one, e.g.
-#                        MCP_URL=https://mcp.staging.aniron.ai/mcp (pnpm smoke:remote:staging|production).
+#                        MCP_URL=https://mcp.aniron.ai/mcp (pnpm smoke:remote:production).
 #                        Adds GET <origin>/healthz = 200, GET /mcp = 405, unknown path = 404. No local server and
 #                        no local API needed; pass ANIRON_API_KEY to exercise get_balance.
 # Local mode starts the server from source (tsx), runs the checks, always stops the process it started.
 set -u
 cd "$(dirname "$0")/.." || exit 2
 
-# MCP_ENV=local|staging|production picks the API origin. Runtime config for deployed envs lives in
-# infra-enya (rhodes `mcp_environment`), not in committed env files; explicit env vars win.
+# MCP_ENV=local|production picks the API origin; explicit env vars win.
 case "${MCP_ENV:-}" in
   "") ;;
   local) : "${ANIRON_API_BASE_URL:=http://localhost:4100}" ;;
-  staging) : "${ANIRON_API_BASE_URL:=https://api.staging.aniron.ai}" ;;
   production) : "${ANIRON_API_BASE_URL:=https://api.aniron.ai}" ;;
-  *) echo "MCP_ENV must be local|staging|production"; exit 2 ;;
+  *) echo "MCP_ENV must be local|production"; exit 2 ;;
 esac
 API="${ANIRON_API_BASE_URL:-http://localhost:4100}"
 PORT="${MCP_PORT:-4200}"
@@ -48,7 +46,7 @@ if [ "$REMOTE" = 1 ]; then
   echo "REMOTE mode: $URL"
 else
   if ! curl -fsS -m 10 "$API/healthz" >/dev/null 2>&1; then
-    echo "API not reachable at $API (start it: pnpm --filter @rhodes/api dev)"; exit 2
+    echo "API not reachable at $API (set ANIRON_API_BASE_URL, e.g. https://api.aniron.ai, or use MCP_ENV=production)"; exit 2
   fi
   if curl -fsS "localhost:$PORT/healthz" >/dev/null 2>&1; then
     echo "port $PORT already in use; set MCP_PORT"; exit 2

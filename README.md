@@ -34,4 +34,12 @@ claude mcp add --transport http aniron https://mcp.aniron.ai/mcp
 
 All tools are read-only. Docs: https://aniron.ai/docs/mcp. License: MIT.
 
-Maintainers: release steps (npm staging, MCP Registry listing) are in [docs/mcp-quickstart.md](../../docs/mcp-quickstart.md#publishing-aniron-mcp-to-npm).
+## Development
+
+```bash
+pnpm install
+pnpm build && pnpm typecheck && pnpm lint && pnpm test:run
+pnpm dev   # HTTP server on :4200; point it at an API with ANIRON_API_BASE_URL (default http://localhost:4100)
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

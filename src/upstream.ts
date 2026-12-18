@@ -2,7 +2,7 @@ import type { McpConfig } from './config.js';
 
 /**
  * The slice of the public Aniron API this server reads. Declared here, not imported from
- * `@rhodes/shared`: the MCP server talks to the API over HTTP like any other client, so a field
+ * a shared package: the MCP server talks to the API over HTTP like any other client, so a field
  * that is not in the wire format is not a field we can rely on.
  */
 export interface CatalogModel {
