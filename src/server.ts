@@ -4,7 +4,7 @@ import { estimateCost, listModels } from './tools.js';
 import { type Upstream, UpstreamError } from './upstream.js';
 
 export const SERVER_NAME = 'aniron';
-export const SERVER_VERSION = '0.1.0';
+export const SERVER_VERSION = '0.1.2';
 
 type Result = { content: { type: 'text'; text: string }[]; isError?: boolean };
 
