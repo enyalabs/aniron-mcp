@@ -3,13 +3,13 @@
   "name": "io.github.enyalabs/aniron-mcp",
   "title": "Aniron",
   "description": "Read-only MCP server for the Aniron AI gateway: list models, estimate cost, check balance.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://aniron.ai/docs/mcp",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@aniron/mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "runtimeHint": "npx",
       "transport": { "type": "stdio" },
       "environmentVariables": [
