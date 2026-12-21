@@ -5,7 +5,7 @@ Please do not report vulnerabilities in public issues or pull requests.
 Report privately:
 
 - Use GitHub's "Report a vulnerability" button (Security tab, private vulnerability reporting), or
-- email TODO-ADMIN-FILL-IN-SECURITY-CONTACT.
+- email security@enya.ai.
 
 Include affected version, reproduction steps and impact. Do not include real API keys.
 
